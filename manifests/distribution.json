@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "repository": "uniscrolliabrain-cloud/agntia-sevende",
+  "packageName": "@agntia/sevende",
+  "version": "0.1.0",
+  "host": {
+    "repository": "uniscrolliabrain-cloud/agente",
+    "node": ">=22.6.0",
+    "packageManager": "pnpm@11.19.0"
+  },
+  "entrypoints": [
+    "."
+  ],
+  "scope": "technical-installation-only"
+}

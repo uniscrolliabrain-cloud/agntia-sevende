@@ -1,0 +1,15 @@
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { root, run, sha256, readJson, requireToolchain } from "./common.mjs";
+requireToolchain();
+if(run("git",["status","--porcelain"]))throw Error("SOURCE_MUST_BE_CLEAN");
+run("pnpm",["typecheck"]);run("pnpm",["test"]);
+const pkg=readJson(join(root,"package.json"));
+const out=join(root,"artifacts","parent-install");mkdirSync(out,{recursive:true});
+const expected="agntia-sevende-"+pkg.version+".tgz";
+run("pnpm",["pack","--pack-destination",out]);
+if(!readdirSync(out).includes(expected))throw Error("TARBALL_NOT_FOUND");
+const path=join(out,expected);
+const release={schemaVersion:1,packageName:pkg.name,version:pkg.version,commit:run("git",["rev-parse","HEAD"]),node:process.versions.node,pnpm:run("pnpm",["--version"]),artifact:expected,sha256:sha256(path)};
+writeFileSync(join(out,"release.json"),JSON.stringify(release,null,2)+"\n");
+console.log(JSON.stringify(release,null,2));

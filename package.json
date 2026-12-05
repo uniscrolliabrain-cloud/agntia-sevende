@@ -1,0 +1,34 @@
+{
+  "name": "@agntia/sevende",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "packageManager": "pnpm@11.19.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "manifests/distribution.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm build && node --test tests/*.test.mjs",
+    "pack:parent": "node scripts/pack-parent.mjs",
+    "verify:parent": "node scripts/verify-parent.mjs",
+    "install:parent": "node scripts/install-parent.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2"
+  }
+}
